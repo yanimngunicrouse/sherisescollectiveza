@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extra Lessons &amp; Academic Support | SheRises Collective</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .kli-hero { min-height: 55vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 140px 40px 60px; background: linear-gradient(135deg, var(--dark) 0%, #445059 100%); color: var(--white); position: relative; overflow: hidden; }
+    .kli-hero::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23EB7A34' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); z-index: 0; }
+    .kli-hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .kli-hero .hero-badge { color: var(--accent); background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+    .kli-hero h1 { font-size: 2.8rem; margin-bottom: 10px; color: var(--white); line-height: 1.2; }
+    .kli-hero h1 em { font-style: italic; color: var(--accent); }
+    .kli-hero .kli-qualification { font-size: 1rem; color: rgba(255,255,255,0.7); margin-bottom: 18px; }
+    .kli-hero .kli-motto { font-family: var(--font-heading); font-size: 1.2rem; font-style: italic; color: rgba(255,255,255,0.85); }
+    .kli-register-section { padding: 90px 40px; background: var(--tint); scroll-margin-top: 90px; }
+    .kli-register-grid { max-width: 1000px; margin: 40px auto 0; display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 36px; align-items: start; }
+    .kli-register-summary { background: linear-gradient(135deg, #2C3438 0%, #4A555B 100%); color: var(--white); border-radius: 20px; padding: 34px 30px; }
+    .kli-register-summary h3 { color: var(--white); font-size: 1.3rem; margin-bottom: 6px; }
+    .kli-register-summary .kli-reg-level { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .kli-register-summary ul { list-style: none; margin-bottom: 22px; }
+    .kli-register-summary li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.9rem; color: rgba(255,255,255,0.85); display: flex; justify-content: space-between; gap: 12px; }
+    .kli-register-summary li strong { color: var(--accent); text-align: right; }
+    .kli-register-summary p { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+    .kli-register-summary a { color: var(--accent); }
+    .kli-register-form { background: var(--white); border-radius: 20px; padding: 34px 32px; border: 1px solid var(--border); box-shadow: 0 16px 40px var(--shadow); }
+    .kli-register-form h3 { font-size: 1.4rem; margin-bottom: 20px; }
+    .kli-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .kli-form-group { margin-bottom: 16px; }
+    .kli-form-group label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
+    .kli-form-group input, .kli-form-group select, .kli-form-group textarea { width: 100%; padding: 13px 16px; border: 1px solid var(--border); border-radius: 10px; font-family: var(--font-body); font-size: 0.92rem; color: var(--text); background: var(--white); }
+    .kli-form-group textarea { min-height: 100px; resize: vertical; }
+    .kli-form-group input:focus, .kli-form-group select:focus, .kli-form-group textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,189,190,0.15); }
+    .kli-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; color: var(--text-light); margin-bottom: 20px; }
+    .kli-consent input { margin-top: 3px; flex-shrink: 0; }
+    .kli-form-status { margin-top: 16px; text-align: center; font-size: 0.9rem; }
+
+    .tut-section { padding: 80px 40px; }
+    .tut-section.tint { background: var(--tint); }
+    .tut-intro { max-width: 760px; margin: 0 auto; text-align: center; color: var(--text-light); line-height: 1.9; }
+    .tut-offer { max-width: 900px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; list-style: none; padding: 0; }
+    .tut-offer li { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; font-size: 0.92rem; color: var(--text); box-shadow: 0 8px 22px var(--shadow); }
+    .tut-subjects { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+    .tut-subjects span { padding: 10px 22px; border-radius: 30px; background: var(--white); border: 1px solid var(--border); font-weight: 600; font-size: 0.9rem; color: var(--primary); }
+    .tut-fees { max-width: 1000px; margin: 40px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .tut-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 30px 28px; box-shadow: 0 16px 40px var(--shadow); }
+    .tut-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+    .tut-card .tut-note { font-size: 0.85rem; color: var(--text-light); margin-bottom: 16px; line-height: 1.7; }
+    .tut-table { width: 100%; border-collapse: collapse; }
+    .tut-table th, .tut-table td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .tut-table th { font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); }
+    .tut-table td:last-child, .tut-table th:last-child { text-align: right; }
+    .tut-table td:last-child { font-weight: 700; color: var(--secondary, #EB7A34); }
+    .tut-wide { max-width: 1000px; margin: 28px auto 0; }
+    .tut-cta { text-align: center; margin-top: 36px; }
+    .tut-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .tut-checks label { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 500; color: var(--text); margin: 0; }
+    .tut-checks input { width: auto; padding: 0; }
+    @media (max-width: 768px) { .tut-fees { grid-template-columns: 1fr; } .tut-section { padding: 60px 20px; } .kli-register-section { padding: 60px 20px; } }
+
+    @media (max-width: 768px) {
+      .kli-register-grid { grid-template-columns: 1fr; }
+      .kli-form-row { grid-template-columns: 1fr; }
+      .kli-hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar"><div class="nav-container"><a href="index.html" class="nav-logo">She<span>Rises</span> Collective</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li class="dropdown"><a href="about.html">About <span style="font-size:0.7em;">▼</span></a><ul class="dropdown-menu"><li><a href="about.html">Our Story</a></li><li><a href="founder.html">The Founder</a></li><li><a href="team.html">Meet the Team</a></li></ul></li><li><a href="programs.html" class="active">Programs</a></li><li><a href="store.html">Store</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul><div class="mobile-toggle"><span></span><span></span><span></span></div></div></nav>
+
+  <section class="kli-hero">
+    <div class="kli-hero-content">
+      <span class="hero-badge">All grades · All school levels</span>
+      <h1>Extra Lessons &amp; <em>Academic Support</em></h1>
+      <p class="kli-qualification">English · isiZulu · Afrikaans · Mathematics · Science</p>
+      <p class="kli-motto">Fees for 2027</p>
+      <p style="margin-top:26px;"><a href="#signup" class="btn btn-primary">Sign Up for Lessons</a></p>
+    </div>
+  </section>
+
+  <section class="tut-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>The <em>Programme</em></h2>
+        <p>All school grades and curricula — CAPS, Cambridge, IEB and other curricula, subject to tutor availability and expertise.</p>
+      </div>
+      <ul class="tut-offer animate-on-scroll">
+        <li>Small-group tutoring</li>
+        <li>Individual one-on-one tutoring</li>
+        <li>Face-to-face and online lessons</li>
+        <li>Weekday and weekend sessions</li>
+        <li>Additional school holiday programmes</li>
+      </ul>
+      <div class="tut-subjects animate-on-scroll"><span>English</span><span>isiZulu</span><span>Afrikaans</span><span>Mathematics</span><span>Science</span></div>
+    </div>
+  </section>
+
+  <section class="tut-section tint" id="fees">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>Fee Structure for <em>2027</em></h2>
+        <p>All prices are per learner, per subject, for four one-hour sessions per month.</p>
+      </div>
+      <div class="tut-fees">
+        <div class="tut-card animate-on-scroll">
+          <h3>Small-group lessons</h3>
+          <p class="tut-note">Group size: 4–6 learners.</p>
+          <table class="tut-table"><tr><th>School level</th><th>Monthly fee</th></tr>
+            <tr><td>Grades R–7</td><td>R600</td></tr>
+            <tr><td>Grades 8–9</td><td>R700</td></tr>
+            <tr><td>Grades 10–12</td><td>R800</td></tr></table>
+        </div>
+        <div class="tut-card animate-on-scroll">
+          <h3>Individual lessons</h3>
+          <p class="tut-note">Dedicated attention and a learning programme tailored to the learner’s needs.</p>
+          <table class="tut-table"><tr><th>School level</th><th>Monthly fee</th></tr>
+            <tr><td>Grades R–7</td><td>R1,200</td></tr>
+            <tr><td>Grades 8–9</td><td>R1,400</td></tr>
+            <tr><td>Grades 10–12</td><td>R1,600</td></tr></table>
+        </div>
+      </div>
+      <p class="tut-note tut-wide animate-on-scroll" style="text-align:center;color:var(--text-light);font-size:0.9rem;">These fees apply to both online and in-person lessons, provided venue and travel costs are managed by parents.</p>
+      <div class="tut-fees">
+        <div class="tut-card animate-on-scroll">
+          <h3>Multi-subject discounts</h3>
+          <p class="tut-note">Group tuition discounts for learners who register for more than one subject. For individual lessons, standard rates remain.</p>
+          <table class="tut-table"><tr><th>Subjects</th><th>Discount</th></tr>
+            <tr><td>2 subjects</td><td>5%</td></tr>
+            <tr><td>3 subjects</td><td>8%</td></tr>
+            <tr><td>4 or more</td><td>10%</td></tr></table>
+        </div>
+        <div class="tut-card animate-on-scroll">
+          <h3>Holiday lessons</h3>
+          <p class="tut-note">Holiday revisions are offered separately from standard lessons, focusing on catch-up lessons, preparation for the next school term, examination preparation and strengthening foundational concepts.</p>
+          <table class="tut-table"><tr><th>Programme</th><th>Suggested fee</th></tr>
+            <tr><td>Group revision</td><td>R150 per hour</td></tr>
+            <tr><td>Individual revision</td><td>R250 per hour</td></tr>
+            <tr><td>Five-session group revision package</td><td>R650</td></tr></table>
+        </div>
+      </div>
+      <div class="tut-cta animate-on-scroll"><a href="#signup" class="btn btn-primary">Sign Up for Lessons</a></div>
+    </div>
+  </section>
+
+  <section class="kli-register-section" id="signup">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>Sign Up for <em>Lessons</em></h2>
+        <p>Complete the form below and our team will contact you to confirm tutor availability, session times and next steps.</p>
+      </div>
+      <div class="kli-register-grid">
+        <div class="kli-register-summary animate-on-scroll">
+          <h3>Extra Lessons &amp; Academic Support</h3>
+          <span class="kli-reg-level">Fees for 2027</span>
+          <ul>
+            <li>Small group (4–6) <strong>from R600</strong></li>
+            <li>Individual <strong>from R1,200</strong></li>
+            <li>Sessions <strong>4 × 1 hour monthly</strong></li>
+            <li>Format <strong>Face-to-face or online</strong></li>
+            <li>Multi-subject discount <strong>up to 10%</strong></li>
+          </ul>
+          <p>Questions before you sign up? Call <a href="tel:+27622993966">062 299 3966</a> or email <a href="mailto:info@sherisescollectiveza.com">info@sherisescollectiveza.com</a>.</p>
+        </div>
+        <div class="kli-register-form animate-on-scroll">
+          <h3>Sign-Up Form</h3>
+          <form id="tutoringForm" name="tutoring-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tutoring-signup">
+            <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+            <div class="kli-form-row">
+              <div class="kli-form-group"><label for="tutParent">Parent / Guardian Name</label><input type="text" id="tutParent" name="Parent or Guardian" placeholder="Full name" required></div>
+              <div class="kli-form-group"><label for="tutEmail">Email Address</label><input type="email" id="tutEmail" name="Email" placeholder="you@example.com" required></div>
+            </div>
+            <div class="kli-form-row">
+              <div class="kli-form-group"><label for="tutPhone">Phone / WhatsApp</label><input type="tel" id="tutPhone" name="Phone" placeholder="e.g. 062 299 3966" required></div>
+              <div class="kli-form-group"><label for="tutLearner">Learner’s Name</label><input type="text" id="tutLearner" name="Learner" placeholder="Learner’s full name" required></div>
+            </div>
+            <div class="kli-form-row">
+              <div class="kli-form-group"><label for="tutGrade">Learner’s Grade</label><select id="tutGrade" name="Grade" required><option value="">Select grade</option><option>Grade R</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+              <div class="kli-form-group"><label for="tutCurr">Curriculum</label><select id="tutCurr" name="Curriculum" required><option value="">Select curriculum</option><option>CAPS</option><option>Cambridge</option><option>IEB</option><option>Other</option></select></div>
+            </div>
+            <div class="kli-form-group"><label for="tutSchool">School (optional)</label><input type="text" id="tutSchool" name="School" placeholder="Learner’s school"></div>
+            <div class="kli-form-group"><label>Subjects Needed</label>
+              <div class="tut-checks"><label><input type="checkbox" name="Subjects" value="English"> English</label><label><input type="checkbox" name="Subjects" value="isiZulu"> isiZulu</label><label><input type="checkbox" name="Subjects" value="Afrikaans"> Afrikaans</label><label><input type="checkbox" name="Subjects" value="Mathematics"> Mathematics</label><label><input type="checkbox" name="Subjects" value="Science"> Science</label></div>
+            </div>
+            <div class="kli-form-row">
+              <div class="kli-form-group"><label for="tutType">Lesson Type</label><select id="tutType" name="Lesson type" required><option value="">Select lesson type</option><option>Small-group lessons (4–6 learners)</option><option>Individual lessons</option><option>Holiday revision – group</option><option>Holiday revision – individual</option><option>Holiday revision – five-session group package</option><option>Not sure yet</option></select></div>
+              <div class="kli-form-group"><label for="tutMode">Face-to-Face or Online</label><select id="tutMode" name="Format" required><option value="">Select</option><option>Face-to-face</option><option>Online</option><option>No preference</option></select></div>
+            </div>
+            <div class="kli-form-group"><label for="tutDays">Preferred Sessions</label><select id="tutDays" name="Preferred sessions" required><option value="">Select</option><option>Weekdays</option><option>Weekends</option><option>Weekdays or weekends</option></select></div>
+            <div class="kli-form-group"><label for="tutNotes">Anything we should know? (optional)</label><textarea id="tutNotes" name="Notes" placeholder="Topics the learner finds difficult, exam dates, preferred times..."></textarea></div>
+            <label class="kli-consent"><input type="checkbox" name="Consent" value="Yes" required><span>I confirm the details above are correct and agree to be contacted by SheRises Collective about this sign-up. I understand lessons are subject to tutor availability and expertise.</span></label>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Sign-Up</button>
+            <p id="tutoringStatus" class="kli-form-status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="footer-grid"><div class="footer-brand"><h3>She<span>Rises</span> Collective</h3><p>A faith-inspired leadership development, empowerment, and capacity-building organisation dedicated to helping individuals rise into their God-given purpose.</p></div><div class="footer-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="programs.html">Programs</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="store.html">Store</a></li></ul></div><div class="footer-col"><h4>Connect</h4><ul><li><a href="founder.html">The Founder</a></li><li><a href="team.html">Meet the Team</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Partner With Us</a></li></ul></div><div class="footer-col footer-contact"><h4>Get In Touch</h4><p>📍 50 Manors Road, Manors New Germany, Pinetown, 3610</p><p>📧 <a href="mailto:info@sherisescollectiveza.com">info@sherisescollectiveza.com</a></p><p>📱 <a href="tel:+27622993966">062 299 3966</a></p><p>🕒 Mon–Fri, 08:00–15:30</p><div class="footer-social"><a href="https://www.instagram.com/sherises._collective?utm_source=qr" target="_blank" rel="noopener" title="Instagram"><img src="images/icon-instagram.png" alt="Instagram"></a><a href="https://www.tiktok.com/@sherisescollective.za?_r=1&_t=ZS-97zwSGrmKzY" target="_blank" rel="noopener" title="TikTok"><img src="images/icon-tiktok.png" alt="TikTok"></a><a href="https://www.facebook.com/share/1F9TVHgrYy/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Facebook"><img src="images/icon-facebook.png" alt="Facebook"></a><a href="mailto:info@sherisescollectiveza.com" title="Email">✉️</a><a href="https://wa.me/27622993966" target="_blank" rel="noopener" title="WhatsApp">💬</a></div></div></div><div class="footer-member"><img src="images/kzn-women-in-business-logo.png" alt="KZN Women in Business logo" loading="lazy"><p><strong>SheRises Collective</strong> is a member of <strong>KZN Women in Business</strong>.</p></div>
+    <div class="footer-bottom"><p>© 2026 SheRises Collective. All rights reserved. | Rise. Lead. Inspire.</p></div></footer>
+
+
+  <script src="script.js"></script>
+  <script>
+    // Netlify Forms submission (same pattern as the other forms).
+    document.getElementById('tutoringForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const statusEl = document.getElementById('tutoringStatus');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      statusEl.textContent = '';
+      statusEl.style.color = '';
+      const data = new URLSearchParams(new FormData(form)).toString();
+      fetch(window.location.pathname, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: data
+      }).then(response => {
+        if (response.ok) {
+          statusEl.textContent = 'Thank you — your sign-up has been received. We will contact you shortly to confirm tutor availability and session times.';
+          statusEl.style.color = 'var(--primary)';
+          form.reset();
+          submitBtn.textContent = 'Sign-Up Sent ✓';
+        } else {
+          statusEl.textContent = 'Something went wrong submitting your sign-up (error ' + response.status + ') — please try again or call 062 299 3966.';
+          statusEl.style.color = '#B00020';
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }).catch(err => {
+        statusEl.textContent = 'Something went wrong submitting your sign-up (' + err.message + ') — please try again or call 062 299 3966.';
+        statusEl.style.color = '#B00020';
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      });
+    });
+  </script>
+</body>
+</html>
